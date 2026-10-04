@@ -6,6 +6,7 @@ import { Logo } from "@/components/Logo";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { signOutAction } from "@/features/auth/actions";
 import { loadUnread } from "@/features/matching/queries";
+import { AnnouncementBanner } from "@/features/announcements/AnnouncementBanner";
 import { AppealForm } from "@/features/appeals/AppealForm";
 import { acknowledgeWarningAction } from "@/features/safety/actions";
 import { createClient } from "@/lib/supabase/server";
@@ -24,21 +25,23 @@ export default async function AppLayout({
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/app");
 
-  const [unread, { data: me }, { data: warnings }] = await Promise.all([
-    loadUnread(supabase),
-    supabase
-      .from("profiles")
-      .select("account_status")
-      .eq("id", user.id)
-      .maybeSingle(),
-    supabase
-      .from("user_warnings")
-      .select("id, message")
-      .eq("user_id", user.id)
-      .is("acknowledged_at", null)
-      .order("created_at", { ascending: false })
-      .limit(3),
-  ]);
+  const [unread, { data: me }, { data: warnings }, { data: news }] =
+    await Promise.all([
+      loadUnread(supabase),
+      supabase
+        .from("profiles")
+        .select("account_status")
+        .eq("id", user.id)
+        .maybeSingle(),
+      supabase
+        .from("user_warnings")
+        .select("id, message")
+        .eq("user_id", user.id)
+        .is("acknowledged_at", null)
+        .order("created_at", { ascending: false })
+        .limit(3),
+      supabase.rpc("active_announcements"),
+    ]);
   const restricted =
     me?.account_status === "suspended" || me?.account_status === "banned";
   const appeal = restricted
@@ -112,6 +115,7 @@ export default async function AppLayout({
       ) : (
         <>
           <main className="mx-auto w-full max-w-2xl px-5 pb-28 pt-2">
+            <AnnouncementBanner items={news ?? []} />
             {(warnings ?? []).map((w) => (
               <form
                 key={w.id}

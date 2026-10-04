@@ -256,3 +256,66 @@ export async function setFeedbackStatusAction(fd: FormData): Promise<void> {
   revalidatePath("/admin", "layout");
   redirect(path);
 }
+
+const announcementSchema = z
+  .object({
+    message: z.string().trim().min(5).max(200),
+    tone: z.enum(["info", "important", "celebrate"]),
+    link: z.string().trim().max(300).optional(),
+    label: z.string().trim().max(30).optional(),
+    days: z.coerce.number().int().min(1).max(30),
+  })
+  .refine((v) => Boolean(v.link) === Boolean(v.label));
+
+/** Publish an announcement to every member (Super Admin). Starts now, ends after the chosen days. */
+export async function saveAnnouncementAction(fd: FormData): Promise<void> {
+  const path = "/admin/announcements";
+  const parsed = announcementSchema.safeParse({
+    message: fd.get("message"),
+    tone: fd.get("tone"),
+    link: (fd.get("link") as string | null) || undefined,
+    label: (fd.get("label") as string | null) || undefined,
+    days: fd.get("days"),
+  });
+  if (!parsed.success) go(path, "error");
+  const { supabase } = await requireStaff(path, SUPER);
+  const a = parsed.data;
+  const { error } = await supabase.rpc("admin_save_announcement", {
+    p_id: null as unknown as string,
+    p_message: a.message,
+    p_tone: a.tone,
+    p_link_url: (a.link ?? null) as unknown as string,
+    p_link_label: (a.label ?? null) as unknown as string,
+    p_starts: null as unknown as string,
+    p_ends: new Date(Date.now() + a.days * 86_400_000).toISOString(),
+    p_active: true,
+  });
+  if (error) {
+    logger.error("admin.announcement_save_failed", { code: error.code });
+    go(path, "error");
+  }
+  revalidatePath("/app", "layout");
+  go(path, "done");
+}
+
+const announcementToggleSchema = z.object({
+  id: z.uuid(),
+  active: z.enum(["on", "off"]),
+});
+
+export async function setAnnouncementActiveAction(fd: FormData): Promise<void> {
+  const path = "/admin/announcements";
+  const parsed = announcementToggleSchema.safeParse(Object.fromEntries(fd));
+  if (!parsed.success) go(path, "error");
+  const { supabase } = await requireStaff(path, SUPER);
+  const { error } = await supabase.rpc("admin_set_announcement_active", {
+    p_id: parsed.data.id,
+    p_active: parsed.data.active === "on",
+  });
+  if (error) {
+    logger.error("admin.announcement_toggle_failed", { code: error.code });
+    go(path, "error");
+  }
+  revalidatePath("/app", "layout");
+  go(path, "done");
+}

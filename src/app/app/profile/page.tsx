@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { whatsappUrl } from "@/lib/support";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { Alert } from "@/components/ui/Alert";
@@ -113,6 +114,35 @@ export default async function MyProfilePage() {
               </Link>
             </li>
           )}
+          <li>
+            <Link
+              href="/app/updates"
+              className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-2 hover:bg-surface-2"
+            >
+              <span>What&apos;s new</span>
+              <span aria-hidden className="text-gold">
+                ›
+              </span>
+            </Link>
+          </li>
+          <li>
+            <a
+              href={whatsappUrl(
+                "Hello HeartBridge, I need help with my account.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 items-center justify-between gap-3 rounded-xl px-2 hover:bg-surface-2"
+            >
+              <span>
+                Get help on WhatsApp
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+              <span aria-hidden className="text-gold">
+                ›
+              </span>
+            </a>
+          </li>
           <li>
             <Link
               href="/app/profile/notifications"

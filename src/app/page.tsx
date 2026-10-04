@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { whatsappUrl } from "@/lib/support";
 import { Logo } from "@/components/Logo";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { APP } from "@/config/app";
@@ -108,7 +109,10 @@ function Bullets({ items }: { items: string[] }) {
     <ul className="mt-6 space-y-3 text-lg text-muted">
       {items.map((t) => (
         <li key={t} className="flex gap-3">
-          <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-gold" />
+          <span
+            aria-hidden
+            className="mt-2.5 size-2 shrink-0 rounded-full bg-gold"
+          />
           <span>{t}</span>
         </li>
       ))}
@@ -141,8 +145,8 @@ export default function HomePage() {
               <span className="text-gold">True Connections.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Connect with people in Liberia and around the world who are looking
-              for meaningful relationships.
+              Connect with people in Liberia and around the world who are
+              looking for meaningful relationships.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/signup" className={buttonStyles.primary}>
@@ -166,7 +170,10 @@ export default function HomePage() {
         <Section id="how" title="How it works" tone="surface">
           <ol className="mt-8 grid gap-6 sm:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="rounded-2xl border border-line bg-canvas p-6">
+              <li
+                key={s.title}
+                className="rounded-2xl border border-line bg-canvas p-6"
+              >
                 <span className="mb-3 flex size-9 items-center justify-center rounded-full bg-gold font-bold text-on-gold">
                   {i + 1}
                 </span>
@@ -233,7 +240,10 @@ export default function HomePage() {
               <details key={f.q} className="group py-4">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {f.q}
-                  <span aria-hidden className="text-gold transition-transform group-open:rotate-45">
+                  <span
+                    aria-hidden
+                    className="text-gold transition-transform group-open:rotate-45"
+                  >
                     +
                   </span>
                 </summary>
@@ -247,7 +257,8 @@ export default function HomePage() {
         <section className="py-20">
           <div className="mx-auto flex w-full max-w-5xl flex-col items-start gap-6 px-5">
             <h2 className="max-w-xl text-3xl font-bold tracking-tight">
-              Ready to meet someone <span className="text-gold">worth meeting?</span>
+              Ready to meet someone{" "}
+              <span className="text-gold">worth meeting?</span>
             </h2>
             <Link href="/signup" className={buttonStyles.primary}>
               Join HeartBridge
@@ -278,11 +289,21 @@ export default function HomePage() {
             <Link href="/login" className="underline">
               Sign in
             </Link>
+            <a
+              href={whatsappUrl("Hello HeartBridge, I have a question.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              Help on WhatsApp
+            </a>
           </nav>
           <p className="mt-4">
             {APP.tagline} {APP.secondaryTagline}
           </p>
-          <p className="mt-1">© {new Date().getFullYear()} {APP.name}</p>
+          <p className="mt-1">
+            © {new Date().getFullYear()} {APP.name}
+          </p>
         </div>
       </footer>
     </>

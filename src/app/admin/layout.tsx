@@ -28,6 +28,7 @@ export default async function AdminLayout({
       roles: ["moderator", "admin", "support"],
     },
     { href: "/admin/appeals", label: "Appeals", roles: ["moderator", "admin"] },
+    { href: "/admin/announcements", label: "Announcements", roles: ["admin"] },
     {
       href: "/admin/analytics",
       label: "Analytics",

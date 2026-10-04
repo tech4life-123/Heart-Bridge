@@ -105,6 +105,45 @@ export type Database = {
           },
         ];
       };
+      announcements: {
+        Row: {
+          created_at: string;
+          created_by: string | null;
+          ends_at: string;
+          id: string;
+          is_active: boolean;
+          link_label: string | null;
+          link_url: string | null;
+          message: string;
+          starts_at: string;
+          tone: string;
+        };
+        Insert: {
+          created_at?: string;
+          created_by?: string | null;
+          ends_at?: string;
+          id?: string;
+          is_active?: boolean;
+          link_label?: string | null;
+          link_url?: string | null;
+          message: string;
+          starts_at?: string;
+          tone?: string;
+        };
+        Update: {
+          created_at?: string;
+          created_by?: string | null;
+          ends_at?: string;
+          id?: string;
+          is_active?: boolean;
+          link_label?: string | null;
+          link_url?: string | null;
+          message?: string;
+          starts_at?: string;
+          tone?: string;
+        };
+        Relationships: [];
+      };
       app_settings: {
         Row: {
           description: string | null;
@@ -1267,6 +1306,17 @@ export type Database = {
     };
     Functions: {
       ack_warning: { Args: { p_id: string }; Returns: undefined };
+      active_announcements: {
+        Args: never;
+        Returns: {
+          ends_at: string;
+          id: string;
+          link_label: string;
+          link_url: string;
+          message: string;
+          tone: string;
+        }[];
+      };
       admin_analytics: {
         Args: { p_days?: number };
         Returns: {
@@ -1275,6 +1325,20 @@ export type Database = {
           matches: number;
           messages: number;
           signups: number;
+        }[];
+      };
+      admin_announcements: {
+        Args: never;
+        Returns: {
+          created_at: string;
+          ends_at: string;
+          id: string;
+          is_active: boolean;
+          link_label: string;
+          link_url: string;
+          message: string;
+          starts_at: string;
+          tone: string;
         }[];
       };
       admin_appeals_queue: {
@@ -1466,6 +1530,19 @@ export type Database = {
         };
         Returns: undefined;
       };
+      admin_save_announcement: {
+        Args: {
+          p_active: boolean;
+          p_ends: string;
+          p_id: string;
+          p_link_label: string;
+          p_link_url: string;
+          p_message: string;
+          p_starts: string;
+          p_tone: string;
+        };
+        Returns: string;
+      };
       admin_save_location: {
         Args: {
           p_active: boolean;
@@ -1484,6 +1561,10 @@ export type Database = {
           p_status: Database["public"]["Enums"]["account_status"];
           p_user: string;
         };
+        Returns: undefined;
+      };
+      admin_set_announcement_active: {
+        Args: { p_active: boolean; p_id: string };
         Returns: undefined;
       };
       admin_set_feedback_status: {
@@ -1546,9 +1627,18 @@ export type Database = {
         Returns: undefined;
       };
       age_years: { Args: { d: string }; Returns: number };
-      // Not applied live until the owner runs 20261002120000_delete_account.sql
-      delete_my_account: { Args: never; Returns: undefined };
       ai_consume: { Args: { p_feature: string }; Returns: boolean };
+      announcement_history: {
+        Args: never;
+        Returns: {
+          id: string;
+          link_label: string;
+          link_url: string;
+          message: string;
+          starts_at: string;
+          tone: string;
+        }[];
+      };
       are_matched: { Args: { p_other: string }; Returns: boolean };
       can_use_typing_topic: { Args: { p_topic: string }; Returns: boolean };
       can_view_profile: { Args: { p_target: string }; Returns: boolean };
@@ -1565,6 +1655,7 @@ export type Database = {
         }[];
       };
       complete_onboarding: { Args: never; Returns: undefined };
+      delete_my_account: { Args: never; Returns: undefined };
       delete_profile_photo: { Args: { p_photo_id: string }; Returns: string };
       discover_profiles: {
         Args: {

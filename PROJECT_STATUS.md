@@ -150,3 +150,9 @@ A revised master spec replaced the earlier one. Differences that affect the plan
 - Test: `supabase/tests/rls_notifications.sql` (12, all true live).
 - Owner to do: add `BREVO_API_KEY` (Brevo API key, `xkeysib-...`) in Vercel and redeploy. Gmail sender is test-only; verify a real domain before launch.
 - Still not built: web push notifications (needs VAPID keys, service worker, permission flow).
+
+## Announcements and WhatsApp help (built 4 Oct 2026)
+- Announcement banner at the top of the member app: still (not scrolling), closable per device, three styles (news, good news, important). Plain text; links limited to `/app/...` or `https://...` (checked in the database and again in the page).
+- Super Admin writes them at `/admin/announcements` (live preview, show for 1–30 days, switch off/on, audited). Members can re-read past ones at `/app/updates` (What's new).
+- DB: `announcements` (no client grants) + `active_announcements`, `announcement_history`, `admin_announcements`, `admin_save_announcement`, `admin_set_announcement_active`. Test: `supabase/tests/rls_announcements.sql` (18, all true live).
+- WhatsApp help (+231 77 876 0759, override with `NEXT_PUBLIC_SUPPORT_WHATSAPP`) on sign in, sign up, forgot/reset password, landing footer, profile menu, and as the Privacy/Terms support contact when no support email is set. The Privacy page explains WhatsApp use.

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
+import { whatsappUrl } from "@/lib/support";
 
 export const LEGAL_UPDATED = "3 October 2026";
 
-/** Shown only when the owner sets NEXT_PUBLIC_SUPPORT_EMAIL, so we never print a made-up address. */
+/** Email if the owner sets NEXT_PUBLIC_SUPPORT_EMAIL, otherwise the WhatsApp support chat. */
 export function SupportContact() {
   const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL;
   return email ? (
@@ -12,7 +13,14 @@ export function SupportContact() {
       {email}
     </a>
   ) : (
-    <span>the support contact shown in the app and on our website</span>
+    <a
+      className="underline"
+      href={whatsappUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      our WhatsApp support chat
+    </a>
   );
 }
 

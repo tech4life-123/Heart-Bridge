@@ -54,6 +54,13 @@ export default function PrivacyPage() {
               photos or profile details. They are delivered through our email
               provider, which sees your email address for that purpose.
             </span>,
+            <span key="wa">
+              <strong>WhatsApp support:</strong> if you choose to message our
+              support number on WhatsApp, we see your phone number and what you
+              write. WhatsApp is a separate service with its own privacy rules.
+              We use the chat only to help you, and we will never ask for your
+              password or a code.
+            </span>,
             <span key="b">
               <strong>Profile you choose to write:</strong> bio, work and
               education, languages, lifestyle answers, interests, what you are

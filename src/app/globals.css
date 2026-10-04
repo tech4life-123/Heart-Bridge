@@ -32,7 +32,8 @@
   --color-danger: var(--hb-danger);
   --color-verified: var(--hb-verified);
   /* System fonts: zero font download on slow mobile connections. */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -62,4 +63,41 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Announcement banner: a soft rise-in and one slow gold sheen. Both are switched off for reduced motion. */
+@keyframes hb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hb-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+.hb-ann-in {
+  animation: hb-rise 0.45s ease-out both;
+}
+.hb-ann-in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: hb-sheen 1.6s ease-out 0.5s 1 both;
 }
