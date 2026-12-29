@@ -36,4 +36,4 @@ Status key: DONE = verified by tests/inspection, YOU = needs the owner, LATER = 
 ## Later
 - Phone OTP login (needs an SMS budget), real identity verification, web push notifications, nonce-based CSP, automated browser end-to-end tests with a test Supabase project, analytics/monitoring (e.g. Vercel Analytics, error reporting).
 
-- Add `BREVO_API_KEY` (Brevo API key, not SMTP key) to Vercel for notification emails; verify a sending domain (Gmail senders may be dropped).
+- Add `RESEND_API_KEY` to Vercel for notification emails; verify heartbridge231.com in Resend and send from it.

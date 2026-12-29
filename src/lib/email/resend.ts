@@ -5,33 +5,37 @@ export type OutgoingEmail = {
   subject: string;
   html: string;
   text: string;
+  /** Same key within 24 hours = Resend sends the email only once, so retries cannot duplicate it. */
+  idempotencyKey?: string;
 };
 
 export function emailConfigured(): boolean {
-  return Boolean(process.env.BREVO_API_KEY && process.env.EMAIL_FROM);
+  return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 }
 
-/** Sends one transactional email through Brevo. Returns an error code, never the provider's raw message. */
+/** Sends one transactional email through Resend. Returns an error code, never the provider's raw message. */
 export async function sendEmail(
   mail: OutgoingEmail,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const key = process.env.BREVO_API_KEY;
+  const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
   if (!key || !from) return { ok: false, error: "not_configured" };
   try {
-    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        "api-key": key,
+        authorization: `Bearer ${key}`,
         "content-type": "application/json",
-        accept: "application/json",
+        ...(mail.idempotencyKey
+          ? { "idempotency-key": mail.idempotencyKey }
+          : {}),
       },
       body: JSON.stringify({
-        sender: { name: "HeartBridge", email: from },
-        to: [{ email: mail.to }],
+        from: `HeartBridge <${from}>`,
+        to: [mail.to],
         subject: mail.subject,
-        htmlContent: mail.html,
-        textContent: mail.text,
+        html: mail.html,
+        text: mail.text,
       }),
       signal: AbortSignal.timeout(10_000),
     });

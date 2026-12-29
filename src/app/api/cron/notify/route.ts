@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { emailConfigured, sendEmail } from "@/lib/email/brevo";
+import { emailConfigured, sendEmail } from "@/lib/email/resend";
 import { getPublicEnv } from "@/lib/env";
 import { logger } from "@/lib/logger";
 import { renderNotification } from "@/features/notifications/templates";
@@ -53,7 +53,11 @@ async function run(req: Request) {
       siteUrl: env.NEXT_PUBLIC_SITE_URL,
     });
     const result = mail
-      ? await sendEmail({ to: row.to_email, ...mail })
+      ? await sendEmail({
+          to: row.to_email,
+          ...mail,
+          idempotencyKey: `outbox-${row.id}`,
+        })
       : ({ ok: false, error: "unknown_kind" } as const);
     await db.rpc("outbox_finish", {
       p_secret: secret,

@@ -145,10 +145,10 @@ A revised master spec replaced the earlier one. Differences that affect the plan
 
 ## Email notifications (built 3 Oct 2026)
 - DB outbox with triggers (new match, new message, payment result, appeal result). Message emails wait 10 minutes, are limited to one per chat until read, and are skipped if the member read it, opted out, was blocked, or is not active. Emails never contain message text.
-- Worker: `/api/cron/notify` (bearer secret `NOTIFY_SECRET`, timing-safe, 404 otherwise). Called every 5 minutes by Supabase pg_cron + pg_net (`heartbridge-notify`). Without `BREVO_API_KEY` it claims nothing and sends nothing.
+- Worker: `/api/cron/notify` (bearer secret `NOTIFY_SECRET`, timing-safe, 404 otherwise). Called every 5 minutes by Supabase pg_cron + pg_net (`heartbridge-notify`). Without `RESEND_API_KEY` it claims nothing and sends nothing.
 - Members control match/message emails at `/app/profile/notifications`. Account, payment and appeal emails are always sent.
 - Test: `supabase/tests/rls_notifications.sql` (12, all true live).
-- Owner to do: add `BREVO_API_KEY` (Brevo API key, `xkeysib-...`) in Vercel and redeploy. Gmail sender is test-only; verify a real domain before launch.
+- Owner to do: add `RESEND_API_KEY` (Resend key with sending access, `re_...`) in Vercel, set `EMAIL_FROM` to an address on the verified domain heartbridge231.com, and redeploy. Free plan: 100 emails a day.
 - Still not built: web push notifications (needs VAPID keys, service worker, permission flow).
 
 ## Announcements and WhatsApp help (built 4 Oct 2026)
