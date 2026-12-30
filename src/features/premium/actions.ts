@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { APP } from "@/config/app";
 import { GENERIC_ERROR } from "@/lib/errors";
 import { logger } from "@/lib/logger";
 import { createClient } from "@/lib/supabase/server";
@@ -26,6 +27,7 @@ export async function submitPaymentAction(
   _prev: PaymentState,
   fd: FormData,
 ): Promise<PaymentState> {
+  if (!APP.premiumEnabled) return { error: "Payments are not open." };
   const parsed = schema.safeParse(Object.fromEntries(fd));
   const minor = parsed.success ? parseAmountToMinor(parsed.data.amount) : null;
   if (!parsed.success || minor === null) {

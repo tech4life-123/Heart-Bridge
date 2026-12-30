@@ -156,3 +156,10 @@ A revised master spec replaced the earlier one. Differences that affect the plan
 - Super Admin writes them at `/admin/announcements` (live preview, show for 1–30 days, switch off/on, audited). Members can re-read past ones at `/app/updates` (What's new).
 - DB: `announcements` (no client grants) + `active_announcements`, `announcement_history`, `admin_announcements`, `admin_save_announcement`, `admin_set_announcement_active`. Test: `supabase/tests/rls_announcements.sql` (18, all true live).
 - WhatsApp help (+231 77 876 0759, override with `NEXT_PUBLIC_SUPPORT_WHATSAPP`) on sign in, sign up, forgot/reset password, landing footer, profile menu, and as the Privacy/Terms support contact when no support email is set. The Privacy page explains WhatsApp use.
+
+## Launch fixes (built 30 Dec 2026)
+- Domain is https://heartbridge231.com. Email goes through Resend. Support address: support@heartbridge231.com (`NEXT_PUBLIC_SUPPORT_EMAIL`, `EMAIL_FROM`).
+- Public pages `/delete-account` and `/child-safety` (both needed by Google Play), linked from the footer and legal pages.
+- **Unmatch** in chat Options. Needs `supabase/migrations/20261230000000_unmatch.sql` run once in the SQL Editor BEFORE deploying. Stored in `blocks` with `kind = 'unmatch'`; match and messages are kept for safety review. Test: `supabase/tests/rls_unmatch.sql` (13 checks).
+- Premium is hidden from members (`APP.premiumEnabled = false` in `src/config/app.ts`). Before turning it on, restore the payment sections in Terms and Privacy.
+- Privacy Policy: names Resend, says there are no ads today and promises notice before any start. Update it (and ask for consent where required) BEFORE adding AdMob.

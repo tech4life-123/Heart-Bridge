@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Alert } from "@/components/ui/Alert";
 import { requireOnboarded } from "@/features/discovery/context";
-import { hideConversationAction } from "@/features/matching/actions";
+import { hideConversationAction, unmatchAction } from "@/features/matching/actions";
 import { SafetyPanel } from "@/features/safety/components/SafetyPanel";
 import { ChatRoom } from "@/features/matching/components/ChatRoom";
 import { loadChat } from "@/features/matching/queries";
@@ -17,10 +17,13 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function ChatPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ error?: string }>;
 }) {
   const { id } = await params;
+  const { error } = await searchParams;
   if (!UUID.test(id)) notFound();
   const { supabase, user, bundle } = await requireOnboarded(
     `/app/messages/${id}`,
@@ -76,6 +79,26 @@ export default async function ChatPage({
               matchId={id}
               back="matches"
             />
+            <details className="rounded-2xl border border-line bg-surface-2 p-3">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center font-semibold">
+                Unmatch {chat.firstName}
+              </summary>
+              <form action={unmatchAction} className="space-y-2 pt-2">
+                <input type="hidden" name="matchId" value={id} />
+                <p className="text-sm text-muted">
+                  This ends the match for both of you and can&apos;t be undone.
+                  {" "}
+                  {chat.firstName} is not told. If something was wrong, please
+                  report it first.
+                </p>
+                <button
+                  type="submit"
+                  className="min-h-11 w-full rounded-full border-2 border-danger px-4 font-semibold text-danger"
+                >
+                  Yes, unmatch
+                </button>
+              </form>
+            </details>
             <form action={hideConversationAction} className="space-y-2">
               <input type="hidden" name="matchId" value={id} />
               <p className="text-sm text-muted">
@@ -92,6 +115,13 @@ export default async function ChatPage({
           </div>
         </details>
       </div>
+
+      {error === "unmatch" && (
+        <Alert tone="error">
+          We couldn&apos;t unmatch this person. Please try again, or use Block
+          in Options.
+        </Alert>
+      )}
 
       {chat.canMessage && chat.messages.length === 0 && aiAvailable() && (
         <StartersBox action={startersAction} matchId={id} />

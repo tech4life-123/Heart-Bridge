@@ -206,16 +206,19 @@ export type Database = {
           blocked_id: string;
           blocker_id: string;
           created_at: string;
+          kind: string;
         };
         Insert: {
           blocked_id: string;
           blocker_id: string;
           created_at?: string;
+          kind?: string;
         };
         Update: {
           blocked_id?: string;
           blocker_id?: string;
           created_at?: string;
+          kind?: string;
         };
         Relationships: [
           {
@@ -1841,6 +1844,7 @@ export type Database = {
         };
         Returns: string;
       };
+      unmatch: { Args: { p_match_id: string }; Returns: undefined };
       unread_summary: {
         Args: never;
         Returns: {

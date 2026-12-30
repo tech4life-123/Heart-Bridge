@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Alert } from "@/components/ui/Alert";
+import { APP } from "@/config/app";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { PersonSummary } from "@/features/discovery/components/PersonSummary";
 import { requireOnboarded } from "@/features/discovery/context";
@@ -35,11 +36,14 @@ export default async function LikesPage() {
               : `${n >= 100 ? "100+" : n} ${n === 1 ? "person has" : "people have"} liked you.`}
           </p>
           <p className="text-muted">
-            Premium shows you who they are. You can also keep discovering for
-            free: if you like each other, it is a match.
+            {APP.premiumEnabled && "Premium shows you who they are. "}
+            Keep discovering: if you like each other, it is a match.
           </p>
-          <Link href="/app/premium" className={buttonStyles.primary}>
-            See Premium
+          <Link
+            href={APP.premiumEnabled ? "/app/premium" : "/app/discover"}
+            className={buttonStyles.primary}
+          >
+            {APP.premiumEnabled ? "See Premium" : "Find people"}
           </Link>
         </div>
       </div>

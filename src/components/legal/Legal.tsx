@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { whatsappUrl } from "@/lib/support";
 
-export const LEGAL_UPDATED = "3 October 2026";
+export const LEGAL_UPDATED = "30 December 2026";
 
 /** Email if the owner sets NEXT_PUBLIC_SUPPORT_EMAIL, otherwise the WhatsApp support chat. */
 export function SupportContact() {
@@ -38,10 +38,6 @@ export function LegalPage({
       </Link>
       <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
       <p className="text-sm text-muted">Last updated {LEGAL_UPDATED}</p>
-      <p className="rounded-2xl border border-line bg-surface p-4 text-sm text-muted">
-        This is written in plain language so you can understand it. It should be
-        reviewed by a qualified Liberian lawyer before public launch.
-      </p>
       {children}
       <nav
         aria-label="Legal"
@@ -55,6 +51,12 @@ export function LegalPage({
         </Link>
         <Link href="/safety" className="underline">
           Safety tips
+        </Link>
+        <Link href="/child-safety" className="underline">
+          Child safety
+        </Link>
+        <Link href="/delete-account" className="underline">
+          Delete account
         </Link>
       </nav>
     </main>

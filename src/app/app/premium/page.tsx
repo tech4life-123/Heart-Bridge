@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
+import { APP } from "@/config/app";
 import { cancelPaymentAction } from "@/features/premium/actions";
 import {
   PaymentForm,
@@ -27,6 +28,7 @@ const STATUS: Record<string, string> = {
 };
 
 export default async function PremiumPage() {
+  if (!APP.premiumEnabled) redirect("/app/profile");
   const supabase = await createClient();
   const {
     data: { user },

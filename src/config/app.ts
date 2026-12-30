@@ -11,4 +11,9 @@ export const APP = {
     "Connect with people in Liberia and around the world who are looking for meaningful relationships. HeartBridge is a safe, private, 18+ dating platform built for Liberia and the diaspora.",
   secondaryTagline: "Liberia & Beyond",
   minimumAge: 18,
+  /**
+   * HeartBridge is free for now. While false, members see no Premium page, prices or payment form.
+   * Before turning this on, restore the payment sections in the Terms and Privacy Policy.
+   */
+  premiumEnabled: false as boolean,
 } as const;

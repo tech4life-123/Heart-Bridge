@@ -56,3 +56,21 @@ export async function hideConversationAction(fd: FormData): Promise<void> {
   revalidatePath("/app/matches");
   redirect("/app/matches");
 }
+
+/** Ends a match for both people. Nothing is deleted, so a report can still be reviewed. */
+export async function unmatchAction(fd: FormData): Promise<void> {
+  const id = z.uuid().safeParse(fd.get("matchId"));
+  if (!id.success) redirect("/app/matches");
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=/app/matches");
+  const { error } = await supabase.rpc("unmatch", { p_match_id: id.data });
+  if (error) {
+    logger.error("matching.unmatch_failed", { code: error.code });
+    redirect(`/app/messages/${id.data}?error=unmatch`);
+  }
+  revalidatePath("/app", "layout");
+  redirect("/app/matches");
+}

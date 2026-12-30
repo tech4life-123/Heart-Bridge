@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Logo } from "@/components/Logo";
 import { APP } from "@/config/app";
+import { SupportContact } from "@/components/legal/Legal";
 
 export const metadata: Metadata = {
   title: "Community rules and safety",
@@ -49,7 +50,16 @@ export default function SafetyPage() {
         ))}
       </ul>
 
-      <p className="mt-10 text-sm text-muted">
+      <p className="mt-10 text-muted">
+        Need help or want to tell us something? Contact <SupportContact />. We
+        have zero tolerance for child abuse and exploitation: read our{" "}
+        <Link href="/child-safety" className="text-gold underline">
+          child safety standards
+        </Link>
+        .
+      </p>
+
+      <p className="mt-6 text-sm text-muted">
         If you are in immediate danger, contact your local emergency services.
       </p>
     </main>

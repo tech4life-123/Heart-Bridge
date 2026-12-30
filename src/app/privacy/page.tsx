@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           items={[
             "We collect only what a dating service needs to work and to keep people safe.",
             "Other members never see your email, phone number, date of birth or exact location.",
-            "We do not sell your data and we do not show it to advertisers.",
+            "We do not sell your data. We do not show ads today, and we do not share your data with advertisers.",
             "Your messages are private to you and the person you matched with. Staff may read a conversation only when it has been reported, and each time is recorded.",
             "We never ask for your password, mobile-money PIN or bank details.",
             "You can edit, hide or permanently delete your information.",
@@ -52,7 +52,11 @@ export default function PrivacyPage() {
               message. These emails contain your first name and the other
               person&apos;s first name only. They never contain message text,
               photos or profile details. They are delivered through our email
-              provider, which sees your email address for that purpose.
+              provider, Resend, which sees your email address for that purpose.
+            </span>,
+            <span key="supportmail">
+              <strong>Support emails:</strong> if you write to us, we see your
+              email address and what you write, and use them only to help you.
             </span>,
             <span key="wa">
               <strong>WhatsApp support:</strong> if you choose to message our
@@ -82,11 +86,6 @@ export default function PrivacyPage() {
               <strong>Optional phone number:</strong> private and not verified.
               It is never shown to other members.
             </span>,
-            <span key="f">
-              <strong>Payments:</strong> if you buy Premium, the transaction ID,
-              the phone number you paid from, the amount, the date and the
-              result of our check.
-            </span>,
             <span key="g">
               <strong>Technical and security data:</strong> basic request and
               error logs and rate-limit counters, used to keep the service
@@ -107,7 +106,6 @@ export default function PrivacyPage() {
             "To create your account and show you suitable people (matching rules use only what you choose to share).",
             "To let matched people message each other and to tell you about new matches and messages.",
             "To keep members safe: reports, blocks, scam-pattern hints, warnings, suspensions and appeals.",
-            "To check Premium payments and switch Premium on.",
             "To secure and improve the service, and to meet legal obligations.",
           ]}
         />
@@ -132,8 +130,7 @@ export default function PrivacyPage() {
               <strong>Our staff:</strong> only what their role needs. Moderators
               can review reports and profiles. Reading a reported conversation
               is a deliberate action limited to that conversation and is written
-              to a permanent audit log. Finance staff see payment details.
-              Support staff can look people up by name or exact email. Staff
+              to a permanent audit log. Support staff can look people up by name or exact email. Staff
               cannot see your password.
             </span>,
             <span key="d">
@@ -149,8 +146,8 @@ export default function PrivacyPage() {
           items={[
             "Supabase: database, sign-in and photo storage.",
             "Vercel: hosting of the website and app.",
+            "Resend: delivers the emails we send you and receives the emails you send to our support address.",
             "Our AI provider (only when you tap an AI feature, or when a moderator uses the optional safety summary): see below.",
-            "Orange Money and Lonestar MTN MoMo move the money themselves under their own rules. We receive only the details you type in.",
           ]}
         />
         <p>
@@ -181,7 +178,7 @@ export default function PrivacyPage() {
             "Every database table has access rules that are enforced by the database itself, so one member cannot read another member's private data even if the app had a bug.",
             "Photos are in private storage and shown only through short-lived links.",
             "Staff roles are limited, checked by the database on every action, and every staff action is written to an append-only audit log.",
-            "Sign-in, messages, reports, likes and payments have rate limits to slow down abuse and automated attacks.",
+            "Sign-in, messages, reports and likes have rate limits to slow down abuse and automated attacks.",
             "The app sends strict security headers, validates all input on the server, and never shows technical error details to members.",
             "Secret keys are kept on the server and never sent to your device.",
           ]}
@@ -219,7 +216,14 @@ export default function PrivacyPage() {
             "Block and report people, and see who you have blocked.",
             "Ask us for a copy of the personal information we hold about you, ask us to correct it, or ask us to delete it, through Profile or by contacting us.",
             "Appeal if your account is restricted. A person reviews every appeal.",
-            "Delete your account permanently from Profile.",
+            <span key="delete">
+              Delete your account permanently from Profile, or follow the steps
+              on our{" "}
+              <Link href="/delete-account" className="underline">
+                delete account page
+              </Link>
+              .
+            </span>,
           ]}
         />
       </Section>
@@ -232,11 +236,25 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
+      <Section title="Advertising">
+        <p>
+          HeartBridge does not show ads today. We may add ads later to help keep
+          the service free. If we do, we will update this policy and tell you in
+          the app before ads start, explain what our advertising partner would
+          collect, and ask for your consent where the law requires it. Your
+          private messages will never be used for advertising.
+        </p>
+      </Section>
+
       <Section title="Children">
         <p>
           HeartBridge is for people aged 18 or over. If we learn that someone is
           under 18 we remove the account. If you believe a member is under 18,
-          report their profile and our team will treat it as urgent.
+          report their profile and our team will treat it as urgent. Read our{" "}
+          <Link href="/child-safety" className="underline">
+            child safety standards
+          </Link>
+          .
         </p>
       </Section>
 

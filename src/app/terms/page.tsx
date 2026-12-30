@@ -56,10 +56,19 @@ export default function TermsPage() {
             "Ask for or send money, gifts, airtime, mobile-money transfers or financial details, or run any scam, romance scam or investment pitch.",
             "Advertise, sell or promote products, services or other websites.",
             "Share another person's private information, photos or messages without their permission.",
-            "Post anything illegal, including content involving minors, exploitation or trafficking.",
+            "Post anything illegal, including exploitation or trafficking.",
             "Use HeartBridge for anything other than meeting people for dating and friendship.",
           ]}
         />
+        <p>
+          Child sexual abuse and exploitation is strictly prohibited. We remove
+          it, remove the accounts responsible and report it to the authorities.
+          Read our{" "}
+          <Link href="/child-safety" className="underline">
+            child safety standards
+          </Link>
+          .
+        </p>
       </Section>
 
       <Section title="4. Safety and meeting people">
@@ -87,17 +96,14 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="6. Premium">
-        <Bullets
-          items={[
-            "Premium costs US$2.00 for 30 days. It does not renew by itself: to continue, you send a new payment.",
-            "You pay by Orange Money or Lonestar MTN MoMo to the HeartBridge wallet shown on the Premium page, then enter the transaction ID. Mobile-money fees and exchange rates are set by those providers.",
-            "Payments are checked by our team against the real wallet statement. Premium starts when the payment is confirmed, which can take a little while. We do not mark anything paid without checking.",
-            "If you paid but Premium has not started, or you paid the wrong amount or twice, contact us with the transaction ID. We consider refunds case by case, and a refund is sent back through the same wallet.",
-            "Premium gives you extras such as seeing who liked you and higher daily limits. Safety features, blocking, reporting and messaging matches are never locked behind Premium. Verification badges cannot be bought.",
-            "We may change prices or features with notice in the app. A change does not affect the days you have already paid for.",
-          ]}
-        />
+      <Section title="6. Price">
+        <p>
+          HeartBridge is free to use. There is nothing to buy, and nobody from
+          HeartBridge will ask you to send money. If we add optional paid
+          features later, we will update these terms and show you the price
+          before you choose to pay. Blocking, reporting, safety features and
+          messaging your matches will never be locked behind a payment.
+        </p>
       </Section>
 
       <Section title="7. Optional AI features">
@@ -124,8 +130,11 @@ export default function TermsPage() {
 
       <Section title="9. Ending your account">
         <p>
-          You can delete your account at any time from Profile. We can end or
-          suspend your access if you break these terms. Sections that by their
+          You can delete your account at any time from Profile or from our{" "}
+          <Link href="/delete-account" className="underline">
+            delete account page
+          </Link>
+          . We can end or suspend your access if you break these terms. Sections that by their
           nature should continue (such as safety, content rights, limits of
           liability and governing law) continue after your account ends.
         </p>

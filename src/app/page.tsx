@@ -280,6 +280,12 @@ export default function HomePage() {
             <Link href="/terms" className="underline">
               Terms
             </Link>
+            <Link href="/child-safety" className="underline">
+              Child safety
+            </Link>
+            <Link href="/delete-account" className="underline">
+              Delete account
+            </Link>
             <a href="#how" className="underline">
               How it works
             </a>
