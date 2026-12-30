@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { renderNotification } from "./templates";
 
-const base = { siteUrl: "https://example.com/", payload: {} };
+const base = {
+  siteUrl: "https://example.com/",
+  supportEmail: "help@example.com",
+  payload: {},
+};
 
 describe("renderNotification", () => {
   it("escapes names in html", () => {
@@ -23,6 +27,16 @@ describe("renderNotification", () => {
     });
     expect(r?.text).toContain("https://example.com/app/messages");
     expect(r?.text).toContain("https://example.com/app/profile/notifications");
+  });
+  it("shows the support address in both versions", () => {
+    const r = renderNotification({
+      ...base,
+      kind: "new_match",
+      firstName: "Ann",
+      otherName: "Ben",
+    });
+    expect(r?.text).toContain("Email us at help@example.com");
+    expect(r?.html).toContain("mailto:help@example.com");
   });
   it("ignores unknown kinds", () => {
     expect(

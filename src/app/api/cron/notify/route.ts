@@ -51,6 +51,7 @@ async function run(req: Request) {
       otherName: row.other_name,
       payload: row.payload,
       siteUrl: env.NEXT_PUBLIC_SITE_URL,
+      supportEmail: process.env.EMAIL_FROM ?? "",
     });
     const result = mail
       ? await sendEmail({
